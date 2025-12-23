@@ -1,0 +1,382 @@
+/* ========================================
+   CONFIGURATION - Easy Customization
+   ======================================== */
+:root {
+    /* Colors */
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --glow-color: rgba(255, 255, 255, 0.5);
+    --particle-color: rgba(255, 255, 255, 0.8);
+    --line-color: rgba(255, 255, 255, 0.15);
+    
+    /* Typography */
+    --font-family: 'Exo 2', 'Segoe UI', 'Helvetica Neue', sans-serif;
+    --name-size: clamp(2.5rem, 8vw, 5rem);
+    --subtitle-size: clamp(0.8rem, 2vw, 1rem);
+    
+    /* Animation */
+    --transition-speed: 0.3s;
+    --glow-animation-speed: 2s;
+    
+    /* Spacing */
+    --icon-size: 28px;
+    --icon-gap: 1.5rem;
+}
+
+/* ========================================
+   RESET & BASE
+   ======================================== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* ========================================
+   PARTICLE CANVAS
+   ======================================== */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ========================================
+   MAIN CONTAINER
+   ======================================== */
+.container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    max-width: 600px;
+}
+
+/* ========================================
+   LOGO
+   ======================================== */
+.logo {
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeIn 1s ease-out 0.2s forwards;
+}
+
+.logo-svg {
+    width: 80px;
+    height: 80px;
+    color: var(--text-color);
+    filter: drop-shadow(0 0 10px var(--glow-color));
+    animation: subtleGlow var(--glow-animation-speed) ease-in-out infinite alternate;
+}
+
+@keyframes subtleGlow {
+    0% {
+        filter: drop-shadow(0 0 5px var(--glow-color));
+    }
+    100% {
+        filter: drop-shadow(0 0 15px var(--glow-color));
+    }
+}
+
+/* ========================================
+   NAME & SUBTITLE
+   ======================================== */
+.name {
+    font-size: var(--name-size);
+    font-weight: 200;
+    letter-spacing: 0.3em;
+    text-transform: lowercase;
+    color: var(--text-color);
+    text-shadow: 0 0 20px var(--glow-color);
+    opacity: 0;
+    animation: fadeIn 1s ease-out 0.4s forwards;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: var(--subtitle-size);
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    opacity: 0;
+    animation: fadeIn 1s ease-out 0.6s forwards;
+    margin-bottom: 3rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   SOCIAL ICONS
+   ======================================== */
+.social-icons {
+    display: flex;
+    gap: var(--icon-gap);
+    opacity: 0;
+    animation: fadeIn 1s ease-out 0.8s forwards;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-color);
+    text-decoration: none;
+    transition: all var(--transition-speed) ease;
+    position: relative;
+}
+
+.social-link::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow-color), transparent 70%);
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease;
+    z-index: -1;
+}
+
+.social-link:hover {
+    transform: scale(1.15);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 20px var(--glow-color);
+}
+
+.social-link:hover::before {
+    opacity: 0.5;
+}
+
+.social-link:hover .icon {
+    filter: drop-shadow(0 0 8px var(--glow-color));
+}
+
+.icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    transition: filter var(--transition-speed) ease;
+}
+
+.server-icon {
+    /* Slightly different styling for server icon */
+    opacity: 0.9;
+}
+
+/* ========================================
+   AUDIO CONTROLS
+   ======================================== */
+.audio-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    opacity: 0;
+    animation: fadeIn 1s ease-out 1s forwards;
+    transition: all var(--transition-speed) ease;
+}
+
+.audio-control:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.mute-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition-speed) ease;
+}
+
+.mute-btn:hover {
+    transform: scale(1.1);
+}
+
+.audio-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--text-color);
+    opacity: 0.8;
+    transition: opacity var(--transition-speed) ease;
+}
+
+.audio-icon.hidden {
+    display: none;
+}
+
+.mute-btn:hover .audio-icon {
+    opacity: 1;
+}
+
+/* Custom Volume Slider */
+.volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 80px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+    transition: background var(--transition-speed) ease;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--text-color);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--glow-color);
+    transition: all var(--transition-speed) ease;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 15px var(--glow-color);
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: var(--text-color);
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 10px var(--glow-color);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 768px) {
+    :root {
+        --icon-size: 24px;
+        --icon-gap: 1rem;
+    }
+    
+    .logo-svg {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .social-link {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .audio-control {
+        bottom: 15px;
+        right: 15px;
+        padding: 6px 10px;
+    }
+    
+    .volume-slider {
+        width: 60px;
+    }
+    
+    .subtitle {
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --icon-gap: 0.8rem;
+    }
+    
+    .logo-svg {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .social-link {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .audio-control {
+        bottom: 10px;
+        right: 10px;
+    }
+    
+    .volume-slider {
+        width: 50px;
+    }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus styles for keyboard navigation */
+.social-link:focus,
+.mute-btn:focus {
+    outline: 2px solid var(--glow-color);
+    outline-offset: 3px;
+}
+
+.social-link:focus-visible,
+.mute-btn:focus-visible {
+    outline: 2px solid var(--glow-color);
+    outline-offset: 3px;
+}
